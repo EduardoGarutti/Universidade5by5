@@ -1,0 +1,61 @@
+use garutti;
+
+CREATE TABLE Aluno(
+	ra INT NOT NULL,
+	nome VARCHAR(50) NOT NULL,
+	cpf VARCHAR(11) NOT NULL,
+
+	CONSTRAINT uq_cpf UNIQUE(cpf),
+	constraint pk_aluno primary key (ra)
+)
+GO
+
+INSERT INTO Aluno (ra, nome, cpf) VALUES
+(04724006, 'Eduardo Garutt', '12345678901')
+
+SELECT * FROM Aluno
+
+CREATE TABLE Telefone(
+	numero int not null primary key,
+	Tipo VARCHAR(10) NOT NULL
+);
+
+ALTER TABLE Telefone
+ADD FK_ALUNO INT NOT NULL,
+	CONSTRAINT FK_Telefone_Aluno FOREIGN KEY (FK_Aluno) REFERENCES Aluno(ra);
+
+CREATE TABLE Matricula(
+	ID INT NOT NULL IDENTITY(1,1),
+	ANO INT NOT NULL,
+	SEMESTRE INT NOT NULL,
+	[STATUS] CHAR(1),
+	FK_Aluno INT NOT NULL,
+
+	CONSTRAINT PK_MATRICULA PRIMARY KEY (ID),
+	CONSTRAINT FK_Matricula_Aluno FOREIGN KEY (Fk_aluno) REFERENCES Aluno(RA),
+	CONSTRAINT UQ_ano_Semestre UNIQUE (ANO,Semestre, fk_aluno)
+);
+
+CREATE TABLE Disciplina(
+	SIGLA CHAR(2) NOT NULL PRIMARY KEY,
+	NOME VARCHAR(20) NOT NULL,
+	EMENTA VARCHAR(20) NOT NULL,
+	CARGA_HORARIA INT NOT NULL
+);
+
+CREATE TABLE DisciplinaMatricula(
+	ID INT NOT NULL PRIMARY KEY IDENTITY(1,1),
+	FALTAS INT NOT NULL DEFAULT 0,
+	NOTA1 NUMERIC (3,1),
+	NOTA2 NUMERIC (3,1),
+	SUB NUMERIC (3,1),
+	MEDIA_FINAL NUMERIC (3,1),
+	SITUACAO VARCHAR(15),
+	FK_Disciplina CHAR(2) NOT NULL,
+	FK_Matricula INT NOT NULL
+);
+
+ALTER TABLE DisciplinaMatricula
+ADD CONSTRAINT FK_DisciplinaMatricula_Disciplina FOREIGN KEY (FK_Disciplina) REFERENCES Disciplina(sigla),
+CONSTRAINT FK_DisciplinaMatricula_Matricula FOREIGN KEY (FK_Matricula) REFERENCES Matricula(ID),
+CONSTRAINT UQ_DisciplinaMatricula UNIQUE (FK_Disciplina, FK_Matricula)
