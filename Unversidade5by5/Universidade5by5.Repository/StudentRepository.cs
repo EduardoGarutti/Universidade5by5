@@ -18,12 +18,29 @@ namespace Universidade5by5.Repository
             try
             {
                 Connection.Open();
-                string query = "EXEC SP_Cadastrar_Aluno @Ra, @Nome, @Cpf";
-                SqlCommand command = new SqlCommand(query, Connection);
 
-                command.Parameters.AddWithValue("@Ra", student.Ra);
-                command.Parameters.AddWithValue("@Nome", student.Name);
-                command.Parameters.AddWithValue("@Cpf", student.Cpf);
+                SqlCommand command;
+
+                if (student.Phones.Count > 0)
+                {
+                    string query = "EXEC SP_Cadastrar_Aluno @Ra, @Nome, @Cpf, @Number, @Type ";
+                    command = new SqlCommand(query, Connection);
+
+                    command.Parameters.AddWithValue("@Ra", student.Ra);
+                    command.Parameters.AddWithValue("@Nome", student.Name);
+                    command.Parameters.AddWithValue("@Cpf", student.Cpf);
+                    command.Parameters.AddWithValue("@Telefone", student.Phones[0].Number);
+                    command.Parameters.AddWithValue("@Cpf", student.Phones[0].Type);
+                }
+                else
+                {
+                    string query = "EXEC SP_Cadastrar_Aluno @Ra, @Nome, @Cpf ";
+                    command = new SqlCommand(query, Connection);
+
+                    command.Parameters.AddWithValue("@Ra", student.Ra);
+                    command.Parameters.AddWithValue("@Nome", student.Name);
+                    command.Parameters.AddWithValue("@Cpf", student.Cpf);
+                }
 
                 int rowsAffected = command.ExecuteNonQuery();
 
