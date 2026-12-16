@@ -4,11 +4,7 @@ namespace Universidade5by5.data
 {
     public static class ConnectionDB
     {
-        private static string connectionString = "Data Source=179.108.107.183;" +
-            "User ID=interacao;" +
-            "Password=SqlServer@2026;" +
-            "TrustServerCertificate=True;"+
-            "Database=Garutti";
+        private static string connectionString;
 
         public static SqlConnection CreateConnection()
         {
