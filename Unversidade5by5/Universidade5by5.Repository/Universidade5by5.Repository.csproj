@@ -7,7 +7,11 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\Universidade5by5.data\Universidade5by5.Data.csproj" />
+    <PackageReference Include="Microsoft.Data.SqlClient" Version="8.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Universidade5by5.Data\Universidade5by5.Data.csproj" />
     <ProjectReference Include="..\Universidade5by5.model\Universidade5by5.Model.csproj" />
   </ItemGroup>
 

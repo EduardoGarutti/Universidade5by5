@@ -1,6 +1,6 @@
 ﻿using Microsoft.Data.SqlClient;
 using System.Data;
-using Universidade5by5.data;
+using Universidade5by5.Data;
 using Universidade5by5.model;
 
 namespace Universidade5by5.Repository
