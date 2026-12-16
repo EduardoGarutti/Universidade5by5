@@ -15,5 +15,10 @@ namespace Universidade5by5.model
             Name = name;
             Cpf = cpf;
         }
+
+        public override string ToString()
+        {
+            return $"Ra: {Ra} - Name: {Name} - CPF: {Cpf}";
+        }
     }
 }
