@@ -10,5 +10,10 @@
             Number = number;
             Type = type;
         }
+
+        public override string ToString()
+        {
+            return $"Number: {Number} - Type: {Type}";
+        }
     }
 }

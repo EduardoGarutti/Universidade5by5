@@ -15,7 +15,18 @@ namespace Universidade5by5.model
             Name = name;
             Cpf = cpf;
         }
+        public Student()
+        {
 
+        }
+
+        public Student(int ra, string name, string cpf, List<Phone> p)
+        {
+            Ra = ra;
+            Name = name;
+            Cpf = cpf;
+            Phones = p;
+        }
         public override string ToString()
         {
             return $"Ra: {Ra} - Name: {Name} - CPF: {Cpf}";
