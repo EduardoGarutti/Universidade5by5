@@ -1,6 +1,5 @@
 ﻿using Microsoft.Data.SqlClient;
 using System.Data;
-using System.Xml.Linq;
 using Universidade5by5.Data;
 using Universidade5by5.model;
 
@@ -131,7 +130,7 @@ namespace Universidade5by5.Repository
                 Connection.Close();
             }
         }
-        public Student findById(int ra)
+        public Student? findById(int ra)
         {
             Student s = new Student();
             try
